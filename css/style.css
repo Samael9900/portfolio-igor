@@ -1,0 +1,181 @@
+@import url("https://fonts.googleapis.com/css2?family=Bruno+Ace&family=Bruno+Ace+SC&family=Doppio+One&display=swap");
+
+h1,
+h2 {
+  font-family: "Bruno Ace", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.logo,
+a {
+  font-family: "Bruno Ace SC", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+p,
+li {
+  font-family: "Doppio One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: #372421;
+}
+
+.popover-btn {
+  background-color: #faffff;
+  border: 2px solid #372421;
+  border-radius: 3%;
+}
+
+button {
+  background-color: #faffff;
+}
+
+.hero-text {
+  background-color: #d9d9d9;
+  color: #372421;
+  padding: 0.6em 2em;
+  border-radius: 50px;
+  border: 2px solid #372421;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+form {
+  border: 1px solid grey;
+  background-color: #f1f1f1;
+  border-radius: 10%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2em;
+  justify-content: center;
+}
+
+footer {
+  border-top: 3px solid #372421;
+}
+
+[popover] {
+  padding: 1rem;
+  opacity: 0;
+  translate: 0 -5rem;
+  transition: 0.5s allow-discrete;
+  margin: auto;
+  max-height: 90vh;
+  max-width: 100ch;
+  width: 90vw;
+
+  button {
+    position: sticky;
+    top: 0;
+    justify-self: end;
+  }
+
+  &:popover-open {
+    display: grid;
+  }
+
+  &::backdrop {
+    background: #0008;
+  }
+}
+
+:popover-open {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  :popover-open {
+    opacity: 0;
+    translate: 0 5rem;
+  }
+}
+
+::backdrop {
+  opacity: 0;
+  transition: 0.5s allow-discrete;
+  background: #0008;
+  backdrop-filter: blur(3px);
+}
+
+:popover-open::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  :popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+a {
+  text-decoration: none;
+  color: black;
+}
+
+.burger {
+  width: 30px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.burger .line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: #333333;
+  margin-bottom: 5px;
+  transition: 0.2s linear;
+}
+.burger {
+  display: none;
+}
+@media screen and (max-width: 800px) {
+  .nav {
+    display: none;
+  }
+  .burger {
+    display: block;
+    background-color: transparent;
+    border: 0;
+  }
+  .burger.active .line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+    transition: 0.2s linear;
+  }
+
+  .burger.active .line:nth-child(2) {
+    opacity: 0;
+    transition: 0.15s linear;
+  }
+
+  .burger.active .line:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+    transition: 0.2s linear;
+  }
+
+  .nav {
+    display: none;
+    flex-direction: column;
+    background-color: #ffffff;
+  }
+
+  .menu.active .nav {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 1rem;
+    border-top: 1px solid #eee;
+    display: block;
+  }
+
+  .burger {
+    display: block;
+  }
+}

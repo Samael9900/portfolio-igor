@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <section class="menu">
+        <div class="logo">ID</div>
+        <nav class="nav">
+          <a href="index.html">Forside</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="ommig.html">Om mig</a>
+          <a href="kontakt.html">Kontakt</a>
+        </nav>
+      </section>
+      <button class="darkmode">darkmode</button>
+      <button class="burger">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </button>
+    </header>
+    <main>
+      <h1 class="top-text">Kontakt</h1>
+      <section class="form-section">
+        <form aria-label="Igor signup form">
+          <div class="form-group">
+            <label for="first_name">Fornavn</label>
+            <input type="text" id="first_name" name="first_name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="last_name">Efternavn</label>
+            <input type="text" id="last_name" name="last_name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="mal">Mål ved henvisning</label>
+            <input type="text" id="mal" name="mal" required />
+          </div>
+
+          <button>Send</button>
+        </form>
+        <section id="form-summary">
+          <h2>Opsummering</h2>
+          <div>
+            <p>Fornavn: <span id="first_name_output"></span></p>
+            <p>Efternavn: <span id="last_name_output"></span></p>
+            <p>Email: <span id="email_output"></span></p>
+            <p>Henvisning: <span id="maloutput"></span></p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <h1>ID</h1>
+      <p>Igor Andrzej Dziedzina</p>
+    </footer>
+    <script src="js/register.js"></script>
+    <script src="js/burger.js"></script>
+  </body>
+</html>
